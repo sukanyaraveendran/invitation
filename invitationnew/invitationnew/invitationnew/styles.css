@@ -1,0 +1,2397 @@
+/* ============================================================================
+   Thasnim & Nadharshah — Parisian Porcelain Lace Wedding Invitation
+   Exact match to reference video (https://pin.it/31OKONUHB):
+     - Embossed blush-ivory French lace double doors with mounted cameo clasp
+     - Double-ribbed center molding & clean horizontal sliding reveal
+     - Scalloped double-line arched frame across every page
+     - Dedicated Date shield cartouche & twin scalloped day/time plaques
+     - Side-ruled serif Countdown, centered Schedule & inline RSVP form
+     - Ornate octagonal scalloped QR frame (NO embedded map)
+     - Tiny crystalline champagne-pearl dew drops drifting gently downward
+     - Left-swipe flowy page transitions + pair of tiny realistic butterflies
+   ============================================================================ */
+
+:root {
+  --porcelain-bright: #fcf6f0;
+  --porcelain-light: #f2e5da;
+  --porcelain-mid: #eadace;
+  --porcelain-deep: #dfc9b7;
+
+  --ink-espresso: #48382e;
+  --ink-umber: #5c483c;
+  --ink-taupe: #7a6456;
+  --ink-muted: #937d6f;
+
+  --hairline: rgba(150, 124, 106, 0.56);
+  --hairline-soft: rgba(172, 146, 128, 0.36);
+  --hairline-strong: rgba(114, 90, 74, 0.65);
+
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  --shell-max: 448px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: #d7c5b7;
+  color: var(--ink-umber);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  background-color: #d7c5b7;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.sr-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Guarantee HTML [hidden] always overrides flex/grid display rules */
+[hidden] {
+  display: none !important;
+}
+
+/* Soft luminous sunlit desktop backdrop */
+.desktop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 251, 246, 0.5), transparent 62%),
+    radial-gradient(ellipse at 18% 82%, rgba(192, 166, 146, 0.48), transparent 55%),
+    url("assets/lace_door_cover.jpg") center / cover no-repeat;
+  filter: blur(22px) brightness(0.94) saturate(0.86);
+  transform: scale(1.1);
+  pointer-events: none;
+}
+
+/* Centered portrait folio shell */
+.invite-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--shell-max);
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: var(--porcelain-light);
+  box-shadow:
+    0 28px 80px rgba(90, 68, 54, 0.34),
+    0 0 0 1px rgba(255, 249, 242, 0.7);
+}
+
+/* Persistent porcelain lace interior background — ZERO-CROP unstretched corner overlays */
+.shell-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 44%, #f3e9df 0%, #eadcd0 56%, #e1d0c1 100%);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-lace-tl,
+.bg-lace-br {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 756 / 1344;
+  background-image: url("assets/lace_card_bg.jpg");
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  pointer-events: none;
+}
+
+.bg-lace-tl {
+  top: 0;
+  left: 0;
+  background-position: top left;
+  -webkit-mask-image: radial-gradient(ellipse 76% 48% at 0% 0%, black 46%, rgba(0, 0, 0, 0.72) 72%, transparent 98%);
+  mask-image: radial-gradient(ellipse 76% 48% at 0% 0%, black 46%, rgba(0, 0, 0, 0.72) 72%, transparent 98%);
+}
+
+.bg-lace-br {
+  bottom: 0;
+  right: 0;
+  background-position: bottom right;
+  -webkit-mask-image: radial-gradient(ellipse 76% 48% at 100% 100%, black 46%, rgba(0, 0, 0, 0.72) 72%, transparent 98%);
+  mask-image: radial-gradient(ellipse 76% 48% at 100% 100%, black 46%, rgba(0, 0, 0, 0.72) 72%, transparent 98%);
+}
+
+/* Effect layers */
+.dewdrops-layer,
+.motes-layer,
+.butterflies-layer,
+.tap-sparkle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dewdrops-layer {
+  z-index: 18;
+  opacity: 0;
+  transition: opacity 1.1s ease 0.5s;
+}
+
+body.opened .dewdrops-layer {
+  opacity: 1;
+}
+
+.motes-layer {
+  z-index: 16;
+  opacity: 0;
+  transition: opacity 1.2s ease 0.65s;
+}
+
+body.opened .motes-layer {
+  opacity: 1;
+}
+
+.butterflies-layer {
+  z-index: 130;
+}
+
+.tap-sparkle-layer {
+  z-index: 120;
+}
+
+/* ============================================================================
+   REALISTIC DEW DROPS: CRYSTAL TEARDROPS, SUNLIT MIST & ROLLING GLASS BEADS
+   ============================================================================ */
+.dew-drop {
+  position: absolute;
+  top: -28px;
+  left: var(--x, 50%);
+  width: var(--size, 8px);
+  height: calc(var(--size, 8px) * 1.44);
+  will-change: transform, opacity;
+  opacity: 0;
+  pointer-events: none;
+  animation: dewFallRealistic var(--dur, 10s) cubic-bezier(0.32, 0.08, 0.56, 0.92) var(--delay, 0s) infinite;
+}
+
+/* Refractive glass teardrop body with meniscus rim & caustic bottom glow */
+.dew-drop::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background:
+    radial-gradient(ellipse at 52% 82%, rgba(255, 255, 255, 0.92) 0%, transparent 40%),
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.96) 0%, rgba(250, 244, 238, 0.6) 24%, rgba(220, 200, 182, 0.28) 58%, rgba(140, 114, 92, 0.28) 100%);
+  border: 0.65px solid rgba(255, 253, 250, 0.88);
+  box-shadow:
+    inset 0 -2px 3px rgba(118, 90, 68, 0.34),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.95),
+    3px 5px 6px rgba(102, 78, 58, 0.18);
+}
+
+/* Crisp pinpoint specular window reflection */
+.dew-drop::after {
+  content: "";
+  position: absolute;
+  top: 28%;
+  left: 25%;
+  width: 30%;
+  height: 20%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.98);
+  transform: rotate(-22deg);
+}
+
+/* Condensing dew bead that appears on the glass, glints, then rolls downward! */
+.dew-bead {
+  position: absolute;
+  top: var(--y, 12%);
+  left: var(--x, 50%);
+  width: var(--size, 7px);
+  height: calc(var(--size, 7px) * 1.18);
+  border-radius: 50% 50% 50% 50% / 56% 56% 44% 44%;
+  background:
+    radial-gradient(ellipse at 54% 84%, rgba(255, 255, 255, 0.95) 0%, transparent 42%),
+    radial-gradient(circle at 30% 28%, #ffffff 0%, rgba(246, 238, 228, 0.52) 32%, rgba(202, 178, 158, 0.28) 68%, rgba(128, 102, 82, 0.32) 100%);
+  border: 0.6px solid rgba(255, 252, 248, 0.84);
+  box-shadow:
+    inset 0 -1.8px 2.8px rgba(106, 80, 60, 0.38),
+    2px 4px 5px rgba(96, 72, 54, 0.22);
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation: dewBeadSlide var(--dur, 9s) cubic-bezier(0.5, 0, 0.85, 0.4) var(--delay, 0s) infinite;
+}
+
+/* Subtle diagonal sunlit dew-mist sparkle specks */
+.dew-mist {
+  position: absolute;
+  top: -12px;
+  left: var(--x, 50%);
+  width: var(--size, 3.5px);
+  height: var(--size, 3.5px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 248, 238, 0.85) 38%, transparent 100%);
+  box-shadow: 0 0 6px rgba(255, 250, 240, 0.82);
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation: mistDrift var(--dur, 13s) linear var(--delay, 0s) infinite;
+}
+
+.dew-drop.is-soft,
+.dew-bead.is-soft {
+  filter: blur(0.45px);
+}
+
+@keyframes dewFallRealistic {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(-6deg) scale(0.86);
+    opacity: 0;
+  }
+  9% {
+    opacity: var(--op, 0.88);
+  }
+  26% {
+    transform: translate3d(var(--sway1, 14px), 24dvh, 0) rotate(8deg) scale(1);
+  }
+  50% {
+    transform: translate3d(var(--sway2, -14px), 52dvh, 0) rotate(-7deg) scale(0.96);
+    opacity: var(--op, 0.88);
+  }
+  78% {
+    transform: translate3d(var(--sway3, 10px), 82dvh, 0) rotate(6deg) scale(0.92);
+    opacity: calc(var(--op, 0.88) * 0.68);
+  }
+  100% {
+    transform: translate3d(var(--sway4, -6px), 108dvh, 0) rotate(12deg) scale(0.82);
+    opacity: 0;
+  }
+}
+
+@keyframes dewBeadSlide {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.35);
+    opacity: 0;
+  }
+  18% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.92;
+  }
+  34% {
+    /* Holds briefly glistening before gravity wins */
+    transform: translate3d(1px, 3px, 0) scale(1.04, 1.08);
+    opacity: 0.95;
+  }
+  56% {
+    transform: translate3d(var(--bx1, 6px), 18dvh, 0) scale(0.96, 1.24);
+    opacity: 0.86;
+  }
+  82% {
+    transform: translate3d(var(--bx2, -5px), 44dvh, 0) scale(0.88, 1.32);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(var(--bx3, 3px), 66dvh, 0) scale(0.7, 1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes mistDrift {
+  0% {
+    transform: translate3d(0, -10px, 0) scale(0.6);
+    opacity: 0;
+  }
+  15% { opacity: 0.72; }
+  35% { opacity: 0.28; }
+  55% { opacity: 0.85; }
+  75% { opacity: 0.3; }
+  92% { opacity: 0.55; }
+  100% {
+    transform: translate3d(var(--mx, 32px), 106dvh, 0) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Soft luminous dust motes */
+.soft-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 252, 246, 0.94) 0%, rgba(226, 202, 178, 0.45) 55%, transparent 100%);
+  box-shadow: 0 0 6px rgba(246, 228, 204, 0.65);
+  animation: moteFloat ease-in-out infinite;
+}
+
+@keyframes moteFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0.14; }
+  48% { transform: translate3d(var(--mx, 10px), var(--my, -24px), 0) scale(1.15); opacity: 0.72; }
+  80% { transform: translate3d(calc(var(--mx, 10px) * -0.5), calc(var(--my, -24px) * 1.4), 0) scale(0.85); opacity: 0.3; }
+}
+
+/* Tap sparkles */
+.tap-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf9 0%, #e4c8ad 58%, transparent 100%);
+  box-shadow: 0 0 6px rgba(224, 194, 162, 0.85);
+  animation: sparkFly 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkFly {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.18); }
+}
+
+/* Dew-drop & pearl shimmer burst on RSVP confirmation */
+.confetti-dew {
+  position: fixed;
+  width: var(--dsize, 7px);
+  height: calc(var(--dsize, 7px) * 1.32);
+  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, rgba(252, 244, 236, 0.85) 35%, rgba(218, 194, 172, 0.62) 100%);
+  border: 0.6px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(108, 82, 64, 0.24), 0 0 8px rgba(255, 248, 238, 0.8);
+  pointer-events: none;
+  z-index: 260;
+  animation: dewBurst 1.9s cubic-bezier(0.18, 0.72, 0.32, 1) forwards;
+}
+
+@keyframes dewBurst {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--cx)), calc(-50% + var(--cy))) scale(1.05); }
+}
+
+/* ============================================================================
+   PAIR OF VERY SMALL REALISTIC BUTTERFLIES (FLYING & COMING CLOSE)
+   ============================================================================ */
+.butterfly-actor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--bf-size, 25px);
+  height: var(--bf-size, 25px);
+  margin-left: calc(var(--bf-size, 25px) / -2);
+  margin-top: calc(var(--bf-size, 25px) / -2);
+  will-change: transform, opacity;
+  pointer-events: none;
+  filter: drop-shadow(5px 9px 6px rgba(72, 48, 34, 0.24));
+}
+
+.bf-trail-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf8 0%, rgba(232, 204, 174, 0.8) 55%, transparent 100%);
+  pointer-events: none;
+  animation: bfTrailFade 0.9s ease-out forwards;
+}
+
+@keyframes bfTrailFade {
+  0% { opacity: 0.78; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% + 10px)) scale(0.2); }
+}
+
+.butterfly-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bf-wing-left {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+}
+
+.bf-wing-right {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+}
+
+/* High-speed canvas overlay for the 150-butterfly envelope reveal */
+.burst-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+/* Natural 120×112 wing pivot for Page 1 hero butterflies */
+.hero-bf .bf-wing-left,
+.hero-bf .bf-wing-right {
+  transform-origin: 60px 55px;
+}
+
+.hero-butterflies-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.hero-bf {
+  /* No per-frame CSS filter blur — crisp shadow is baked softly inside the SVG */
+  filter: none;
+}
+
+/* ============================================================================
+   COVER STAGE: EMBOSSED LACE DOUBLE DOORS (EXACT FRAME 00:00–00:03)
+   Cameo clasp sits unclipped astride seam & slides out with LEFT door!
+   ============================================================================ */
+.door-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.door-stage.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.door-stage.is-gone {
+  display: none !important;
+}
+
+.door-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Soft depth shadow glimpsed inside the gap as the doors part */
+.door-gap-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    transparent 34%,
+    rgba(98, 74, 56, 0.14) 50%,
+    transparent 66%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.door-stage.is-opening .door-gap-shadow {
+  opacity: 0;
+}
+
+/* Door panels — NO clip-path on parent so mounted cameo clasp stays unclipped! */
+.door-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  will-change: transform;
+  transition: transform 1.38s cubic-bezier(0.22, 0.82, 0.28, 1), box-shadow 0.8s ease;
+}
+
+.door-left {
+  left: 0;
+  z-index: 3;
+  box-shadow: 6px 0 22px rgba(72, 52, 38, 0.2);
+}
+
+.door-right {
+  left: 50%;
+  z-index: 2;
+  box-shadow: -6px 0 22px rgba(72, 52, 38, 0.18);
+}
+
+/* Each panel renders its exact half of the full 200%-wide artwork */
+.door-art {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/lace_door_cover.jpg");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+}
+
+.door-left .door-art {
+  background-position: left center;
+}
+
+.door-right .door-art {
+  background-position: right center;
+}
+
+/* Soft moving sunlit sheen */
+.door-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.door-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 252, 246, 0.2) 50%, transparent 74%);
+  animation: doorSheen 6.8s ease-in-out infinite;
+}
+
+@keyframes doorSheen {
+  0%, 100% { transform: translateX(-55%); opacity: 0.2; }
+  50% { transform: translateX(55%); opacity: 0.6; }
+}
+
+/* Double-ribbed raised vertical center molding strip (EXACT frame 00:00–00:01) */
+.door-molding {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  pointer-events: none;
+}
+
+.molding-left {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgba(116, 92, 74, 0.42) 0px,
+    rgba(255, 250, 244, 0.72) 1.5px,
+    rgba(214, 194, 176, 0.55) 3px,
+    rgba(132, 106, 86, 0.28) 4.5px,
+    transparent 6px
+  );
+}
+
+.molding-right {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgba(116, 92, 74, 0.42) 0px,
+    rgba(255, 250, 244, 0.72) 1.5px,
+    rgba(214, 194, 176, 0.55) 3px,
+    rgba(132, 106, 86, 0.28) 4.5px,
+    transparent 6px
+  );
+}
+
+/* Slide smoothly straight apart & fade shadows so zero seam/line ever remains */
+.door-stage.is-opening .door-left {
+  transform: translate3d(-126%, 0, 0);
+  box-shadow: none;
+}
+
+.door-stage.is-opening .door-right {
+  transform: translate3d(112%, 0, 0);
+  box-shadow: none;
+}
+
+/* Mounted Oval Botanical Cameo Clasp sitting astride the center seam on the LEFT door */
+.cameo-seal-btn {
+  position: absolute;
+  top: 49%;
+  right: 0;
+  transform: translate(50%, -50%);
+  z-index: 6;
+  width: 90px;
+  height: 120px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cameo-seal-btn:hover {
+  transform: translate(50%, -50%) scale(1.05);
+}
+
+.cameo-seal-btn:active {
+  transform: translate(50%, -50%) scale(0.95);
+}
+
+.cameo-aura {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 243, 0.7), transparent 68%);
+  animation: cameoPulse 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cameoPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.4; }
+  50% { transform: scale(1.12); opacity: 0.85; }
+}
+
+.cameo-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Attractive blessings & prayers prompt directly on cover paper */
+.cover-open-hint {
+  position: absolute;
+  bottom: max(56px, env(safe-area-inset-bottom, 56px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  max-width: 86%;
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  color: rgba(98, 76, 60, 0.9);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.88rem, 3.6vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.38;
+  text-align: center;
+  cursor: pointer;
+  text-shadow: 0 1px 12px rgba(255, 251, 246, 0.95);
+  animation: hintWhisper 2.8s ease-in-out infinite;
+  transition: opacity 0.35s ease;
+}
+
+@keyframes hintWhisper {
+  0%, 100% { opacity: 0.58; }
+  50% { opacity: 0.98; }
+}
+
+.door-stage.is-opening .cover-open-hint {
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   MAIN PAGED INVITATION DECK
+   ============================================================================ */
+.invite-deck {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+}
+
+/* Shared scalloped double-line arched frame — fully visible with safe inset margins */
+.shared-arch-frame {
+  position: absolute;
+  inset: 14px 12px 14px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.shared-arch-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.arch-line-outer {
+  stroke: var(--hairline);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+
+.arch-line-inner {
+  stroke: var(--hairline-soft);
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Subtle top replay button only (clean header — no couple name) */
+.deck-top-bar {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top, 18px));
+  left: 32px;
+  right: 32px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.top-replay-btn {
+  pointer-events: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-soft);
+  background: rgba(251, 245, 239, 0.58);
+  color: var(--ink-taupe);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.top-replay-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.top-replay-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ============================================================================
+   SWIPE-LEFT FLOWY CARD PAGES
+   ============================================================================ */
+.deck-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  overflow: hidden;
+  perspective: 1400px;
+}
+
+.card-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(56px, calc(env(safe-area-inset-top, 0px) + 46px))
+    max(32px, calc(env(safe-area-inset-right, 0px) + 28px))
+    max(96px, calc(env(safe-area-inset-bottom, 0px) + 84px))
+    max(32px, calc(env(safe-area-inset-left, 0px) + 28px));
+  text-align: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 100%, 0) scale(0.97);
+  will-change: transform, opacity;
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.56s ease,
+    visibility 0s linear 0.78s;
+}
+
+.card-page::-webkit-scrollbar {
+  display: none;
+}
+
+.card-page.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.card-page.is-exit-up {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  transform: translate3d(0, -104%, 0) scale(0.96);
+  transition:
+    transform 0.74s cubic-bezier(0.32, 0.04, 0.24, 1),
+    opacity 0.48s ease,
+    visibility 0s linear 0.74s;
+}
+
+.card-page.is-exit-down {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  transform: translate3d(0, 104%, 0) scale(0.96);
+  transition:
+    transform 0.74s cubic-bezier(0.32, 0.04, 0.24, 1),
+    opacity 0.48s ease,
+    visibility 0s linear 0.74s;
+}
+
+.card-page.prep-bottom {
+  transition: none !important;
+  transform: translate3d(0, 104%, 0) scale(0.97);
+  opacity: 0;
+}
+
+.card-page.prep-top {
+  transition: none !important;
+  transform: translate3d(0, -104%, 0) scale(0.97);
+  opacity: 0;
+}
+
+/* Flowy staggered inner arrival (vertical silk lift) */
+.flow-in {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-page.is-active .flow-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: var(--d, 0.1s);
+}
+
+body:not(.opened) .card-page[data-page="0"] .flow-in {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+body.opened .card-page[data-page="0"].is-active .flow-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: calc(var(--d, 0.1s) + 0.5s);
+}
+
+.page-inner {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto 0;
+}
+
+/* Shared tiny ornaments */
+.star-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--ink-taupe);
+  flex-shrink: 0;
+  display: block;
+}
+
+.rule-star,
+.mini-star-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 152px;
+}
+
+.orn-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--hairline), transparent);
+}
+
+.orn-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5ebe1;
+  border: 1px solid var(--hairline-strong);
+}
+
+/* Shared ornate banner cartouche (Schedule / Dress / RSVP) */
+.banner-wrap {
+  position: relative;
+  width: 248px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+
+.banner-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.banner-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.16rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-espresso);
+}
+
+.serif-title {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.78rem, 7vw, 2.15rem);
+  letter-spacing: 0.01em;
+  color: var(--ink-espresso);
+  margin-bottom: 4px;
+}
+
+/* ============================================================================
+   PAGE 1: COUPLE HERO (EXACT FRAME 00:06–00:07)
+   ============================================================================ */
+.page-hero {
+  gap: 20px;
+}
+
+.hero-couple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+}
+
+.couple-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 11vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--ink-espresso);
+  text-shadow: 0 2px 14px rgba(255, 250, 244, 0.85);
+}
+
+.couple-amp {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.45rem, 6vw, 1.85rem);
+  line-height: 1.05;
+  color: var(--ink-taupe);
+  margin: 2px 0;
+}
+
+.hero-sub-meta {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ============================================================================
+   PAGE 2: INVITATION MESSAGE (EXACT FRAME 00:09)
+   ============================================================================ */
+.page-invitation {
+  gap: 16px;
+}
+
+.invite-pair-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 6.2vw, 1.95rem);
+  color: var(--ink-espresso);
+}
+
+.invite-pair-line em {
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--ink-taupe);
+}
+
+.invite-warm-lead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.18rem, 4.6vw, 1.38rem);
+  color: var(--ink-umber);
+  margin-top: 2px;
+}
+
+.invite-body {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 4.2vw, 1.18rem);
+  line-height: 1.65;
+  color: var(--ink-taupe);
+}
+
+/* ============================================================================
+   PAGE 3: DATE SHIELD CARTOUCHE & TWIN PLAQUES (EXACT FRAME 00:12!)
+   ============================================================================ */
+.page-date {
+  gap: 16px;
+}
+
+.date-eyebrow {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--ink-muted);
+  margin-bottom: -4px;
+}
+
+.date-shield {
+  position: relative;
+  width: min(244px, 72vw);
+  aspect-ratio: 250 / 310;
+  display: grid;
+  place-items: center;
+}
+
+.date-shield-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 24px rgba(110, 84, 64, 0.1));
+}
+
+.date-shield-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.ds-day-num {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(4.1rem, 16vw, 4.85rem);
+  line-height: 0.94;
+  color: var(--ink-espresso);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-month {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  color: var(--ink-umber);
+}
+
+.ds-star {
+  width: 9px;
+  height: 9px;
+  margin: 14px 0 10px;
+  color: var(--ink-taupe);
+  opacity: 0.78;
+}
+
+.ds-year {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: var(--ink-taupe);
+}
+
+/* Twin ornate scalloped plaques side by side (frame 00:12!) */
+.date-plaques {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 296px;
+  margin-top: 4px;
+}
+
+.small-plaque {
+  position: relative;
+  flex: 1;
+  max-width: 142px;
+  aspect-ratio: 160 / 72;
+  display: grid;
+  place-items: center;
+}
+
+.small-plaque-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Realistic 3D lustrous nacre pearls placed at top & bottom middle of each Date card */
+.card-pearl {
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 31% 26%, #ffffff 0%, #fffdf9 18%, #f8ede3 42%, #e6d1c0 68%, #bfa38e 90%, #9b7e68 100%);
+  box-shadow:
+    inset -1.5px -2px 3px rgba(132, 102, 80, 0.34),
+    inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.96),
+    0 2.5px 5px rgba(88, 64, 46, 0.3),
+    0 0 0 0.75px rgba(176, 150, 128, 0.45);
+}
+
+/* Crisp studio window specular highlight + subtle warm lower bounce light */
+.card-pearl::before {
+  content: "";
+  position: absolute;
+  top: 17%;
+  left: 20%;
+  width: 30%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 100%);
+  transform: rotate(-28deg);
+}
+
+.card-pearl::after {
+  content: "";
+  position: absolute;
+  bottom: 14%;
+  right: 18%;
+  width: 28%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 232, 0.65) 0%, transparent 100%);
+  transform: rotate(-24deg);
+}
+
+.pearl-lg {
+  width: 14px;
+  height: 14px;
+}
+
+.pearl-shield-top {
+  top: 5.2%;
+  transform: translate(-50%, -50%);
+}
+
+.pearl-shield-bottom {
+  top: 94.8%;
+  transform: translate(-50%, -50%);
+}
+
+.pearl-sm {
+  width: 9.5px;
+  height: 9.5px;
+}
+
+.pearl-plaque-top {
+  top: 13.8%;
+  transform: translate(-50%, -50%);
+}
+
+.pearl-plaque-bottom {
+  top: 86.2%;
+  transform: translate(-50%, -50%);
+}
+
+.plaque-text {
+  position: relative;
+  z-index: 2;
+  color: var(--ink-espresso);
+  white-space: nowrap;
+}
+
+.plaque-day {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+}
+
+.plaque-time {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================================
+   PAGE 4: LIVE COUNTDOWN (EXACT FRAME 00:18)
+   ============================================================================ */
+.page-countdown {
+  gap: 12px;
+}
+
+.cd-eyebrow {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--ink-muted);
+}
+
+.cd-top-star {
+  width: 10px;
+  height: 10px;
+  margin: 2px 0 8px;
+}
+
+.countdown-showcase {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cd-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.cd-side-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--hairline), transparent);
+}
+
+.cd-hero-value {
+  font-family: var(--font-display);
+  font-size: clamp(3.9rem, 16.5vw, 5.1rem);
+  font-weight: 400;
+  line-height: 0.96;
+  color: var(--ink-espresso);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-hero-label {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: var(--ink-muted);
+}
+
+.cd-sub-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 58px;
+}
+
+.cd-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.78rem, 7vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink-umber);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-value.tick-pop {
+  animation: tickSoft 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tickSoft {
+  0% { transform: translateY(-3px); opacity: 0.5; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.cd-label {
+  margin-top: 7px;
+  font-family: var(--font-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+}
+
+.cd-sep {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.05;
+  color: var(--hairline-strong);
+  animation: colonBreath 2s ease-in-out infinite;
+}
+
+@keyframes colonBreath {
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 0.26; }
+}
+
+.cd-reached {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.24rem;
+  color: var(--ink-espresso);
+  margin-top: 10px;
+}
+
+.countdown-quote {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-taupe);
+}
+
+/* ============================================================================
+   PAGE 5: SCHEDULE OF EVENTS WITH MOVING BURGUNDY ROSE BUD
+   ============================================================================ */
+.page-schedule {
+  gap: 12px;
+}
+
+.sched-timeline {
+  position: relative;
+  width: 100%;
+  max-width: 312px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 12px 0;
+  margin-top: 4px;
+}
+
+.sched-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--hairline) 12%,
+    var(--hairline) 88%,
+    transparent
+  );
+}
+
+/* Signature watercolor burgundy rose bud moving smoothly event to event */
+.sched-rose {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  z-index: 4;
+  transform: translate(-50%, 0) rotate(0deg);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 7px rgba(56, 12, 18, 0.28));
+  transition: transform 0.95s cubic-bezier(0.28, 0.08, 0.22, 1);
+  will-change: transform;
+}
+
+.sched-rose img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sched-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  align-items: center;
+  min-height: 40px;
+}
+
+.sched-time {
+  text-align: right;
+  padding-right: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 3.8vw, 1.12rem);
+  color: var(--ink-taupe);
+  white-space: nowrap;
+  transition: color 0.55s ease, transform 0.55s ease;
+}
+
+.sched-node {
+  justify-self: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--porcelain-bright);
+  border: 1.2px solid var(--hairline-strong);
+  transition: transform 0.45s ease, background-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.sched-event {
+  text-align: left;
+  padding-left: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 3.9vw, 1.12rem);
+  line-height: 1.22;
+  color: var(--ink-umber);
+  transition: color 0.55s ease, transform 0.55s ease;
+}
+
+.sched-row.is-visited .sched-time,
+.sched-row.is-visited .sched-event {
+  color: #4f1720;
+  font-weight: 600;
+}
+
+.sched-row.is-visited .sched-node {
+  background: #6c1824;
+  border-color: #6c1824;
+  transform: scale(1.3);
+  box-shadow: 0 0 0 4px rgba(108, 24, 36, 0.14);
+}
+
+.sched-row-highlight .sched-time,
+.sched-row-highlight .sched-event {
+  color: var(--ink-espresso);
+  font-weight: 500;
+}
+
+/* ============================================================================
+   PAGE 6: LOCATION — ORNATE SCALLOPED QR FRAME ONLY (EXACT FRAME 00:16)
+   ============================================================================ */
+.page-location {
+  gap: 10px;
+}
+
+.qr-attractive-caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-taupe);
+  margin-top: -2px;
+}
+
+.qr-ornate-portal {
+  position: relative;
+  width: min(226px, 66vw);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  margin: 4px 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qr-ornate-portal:hover {
+  transform: scale(1.03);
+}
+
+.qr-ornate-portal:active {
+  transform: scale(0.97);
+}
+
+.qr-ornate-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 26px rgba(108, 82, 64, 0.13));
+}
+
+.qr-ornate-img {
+  position: relative;
+  z-index: 2;
+  width: 66%;
+  height: 66%;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+
+.venue-plaque {
+  padding: 6px 14px 4px;
+}
+
+.venue-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 4.6vw, 1.34rem);
+  font-weight: 500;
+  color: var(--ink-espresso);
+}
+
+.venue-datetime {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--ink-umber);
+  margin-top: 2px;
+}
+
+.venue-address {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+.directions-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: rgba(252, 246, 240, 0.8);
+  color: var(--ink-espresso);
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 2.5px rgba(242, 229, 218, 0.55), 0 6px 16px rgba(96, 72, 54, 0.1);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.directions-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+.directions-pill:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   PAGE 7: DRESS TO CELEBRATE (NO FIXED DRESS CODE)
+   ============================================================================ */
+.page-dress {
+  gap: 12px;
+}
+
+.dress-copy {
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 4vw, 1.14rem);
+  line-height: 1.62;
+  color: var(--ink-taupe);
+}
+
+.dress-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.96rem, 3.7vw, 1.06rem);
+  color: var(--ink-espresso);
+}
+
+.dress-frame {
+  width: 100%;
+  max-width: 306px;
+  margin-top: 4px;
+  line-height: 0;
+}
+
+.dress-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) brightness(1.03);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+}
+
+/* ============================================================================
+   PAGE 8: INLINE RSVP (COMPACT, CONTAINED & CLEANLY BALANCED)
+   ============================================================================ */
+.page-rsvp {
+  gap: 10px;
+}
+
+.rsvp-banner-wrap {
+  width: 204px;
+  height: 50px;
+  margin-bottom: 2px;
+}
+
+.rsvp-banner-title {
+  font-style: normal;
+  font-size: 1.15rem;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+}
+
+.rsvp-card-panel {
+  width: 100%;
+  max-width: 294px;
+  padding: 16px 18px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--hairline-soft);
+  background: rgba(252, 246, 240, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 0 0 3px rgba(242, 229, 218, 0.45),
+    0 10px 26px rgba(102, 78, 60, 0.08);
+}
+
+.rsvp-inline-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rsvp-subhead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12rem;
+  color: var(--ink-espresso);
+}
+
+.rsvp-copy {
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--ink-taupe);
+}
+
+.rsvp-inline-form {
+  width: 100%;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ref-field {
+  text-align: left;
+}
+
+.ref-field label {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+  padding-left: 4px;
+}
+
+.ref-field .opt {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+
+.ref-field input,
+.ref-field textarea {
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-soft);
+  background: rgba(255, 252, 248, 0.86);
+  color: var(--ink-espresso);
+  font-family: var(--font-serif);
+  font-size: max(16px, 0.92rem);
+  line-height: 1.35;
+  outline: none;
+  resize: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ref-field textarea {
+  min-height: 50px;
+}
+
+.ref-field input::placeholder,
+.ref-field textarea::placeholder {
+  color: rgba(147, 125, 111, 0.74);
+  font-style: italic;
+}
+
+.ref-field input:focus,
+.ref-field textarea:focus {
+  border-color: var(--hairline-strong);
+  background: #ffffff;
+}
+
+.ref-radio-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.ref-radio-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-soft);
+  background: rgba(255, 251, 247, 0.68);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ref-radio-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ref-radio-circle {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.1px solid var(--hairline-strong);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ref-radio-circle::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-espresso);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ref-radio-row input:checked ~ .ref-radio-circle::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ref-radio-row:has(input:checked) {
+  border-color: var(--hairline-strong);
+  background: rgba(255, 252, 248, 0.96);
+}
+
+.ref-radio-label {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: var(--ink-espresso);
+}
+
+.ref-counter-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+}
+
+.ref-counter-label {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ref-counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cnt-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: rgba(255, 251, 247, 0.85);
+  color: var(--ink-espresso);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cnt-btn:hover {
+  background: #ffffff;
+  transform: scale(1.06);
+}
+
+.cnt-value {
+  min-width: 20px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--ink-espresso);
+  font-variant-numeric: tabular-nums;
+}
+
+.form-error {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #7c3832;
+  text-align: center;
+}
+
+.ref-send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: rgba(252, 246, 240, 0.94);
+  color: var(--ink-espresso);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px rgba(242, 229, 218, 0.45), 0 6px 14px rgba(96, 72, 54, 0.1);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.ref-send-btn svg {
+  width: 14px;
+  height: 10px;
+}
+
+.ref-send-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ref-send-btn.primary-wa {
+  background: var(--ink-espresso);
+  border-color: var(--ink-espresso);
+  color: var(--porcelain-bright);
+  box-shadow: 0 8px 20px rgba(72, 56, 46, 0.22);
+}
+
+.ref-send-btn.primary-wa:hover {
+  background: #3a2c23;
+}
+
+.rsvp-success-inline {
+  width: 100%;
+  padding: 16px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.success-star {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-umber);
+}
+
+.rsvp-thank-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.9rem;
+  color: var(--ink-espresso);
+}
+
+.success-msg {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.56;
+  color: var(--ink-taupe);
+  max-width: 256px;
+  word-wrap: break-word;
+}
+
+.success-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.pill-action-btn.subtle {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-soft);
+  background: transparent;
+  color: var(--ink-taupe);
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ============================================================================
+   PAGE 9: FINAL CLOSING & FAREWELL PAGE
+   ============================================================================ */
+.page-final {
+  gap: 20px;
+}
+
+.final-heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.95rem, 7.6vw, 2.4rem);
+  line-height: 1.18;
+  color: var(--ink-espresso);
+}
+
+.final-note {
+  font-family: var(--font-serif);
+  font-size: clamp(1.04rem, 4vw, 1.14rem);
+  line-height: 1.65;
+  color: var(--ink-taupe);
+}
+
+.final-couple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.final-names {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5vw, 1.48rem);
+  color: var(--ink-espresso);
+}
+
+.final-names em {
+  font-style: italic;
+  color: var(--ink-taupe);
+}
+
+.final-date {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  color: var(--ink-umber);
+}
+
+.final-venue {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.final-actions {
+  margin-top: 4px;
+}
+
+/* ============================================================================
+   BOTTOM BLINKING SCROLL / SWIPE HINT (REPLACES ARROW BUTTONS)
+   ============================================================================ */
+.deck-nav {
+  position: absolute;
+  bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 20px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.swipe-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 28px;
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  color: var(--ink-umber);
+  cursor: pointer;
+  filter: drop-shadow(0 1px 8px rgba(255, 251, 246, 0.92));
+  animation: swipeBlink 1.9s ease-in-out infinite;
+}
+
+.swipe-chevron {
+  width: 20px;
+  height: 12px;
+  color: var(--ink-espresso);
+}
+
+.swipe-chev-up {
+  animation: chevFloatUp 1.6s ease-in-out infinite;
+}
+
+.swipe-chev-down {
+  animation: chevFloatDown 1.6s ease-in-out infinite;
+}
+
+@keyframes swipeBlink {
+  0%, 100% { opacity: 0.36; }
+  50% { opacity: 1; }
+}
+
+@keyframes chevFloatUp {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes chevFloatDown {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
+.nav-dots-compact {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-dot {
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(140, 114, 96, 0.3);
+  cursor: pointer;
+  transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.nav-dot.is-active {
+  width: 14px;
+  background: var(--ink-umber);
+}
+
+/* Persistent bottom-right circular headphone audio button (EXACT frames 00:01–00:36!) */
+.audio-fab {
+  position: absolute;
+  bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 20px));
+  right: 26px;
+  z-index: 115;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 248, 240, 0.28);
+  background: rgba(68, 56, 48, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f7eee5;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(48, 36, 28, 0.26);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.audio-fab:hover {
+  transform: scale(1.08);
+  background: rgba(68, 56, 48, 0.88);
+}
+
+.audio-fab svg {
+  width: 17px;
+  height: 17px;
+}
+
+.audio-fab[aria-pressed="true"] .icon-muted {
+  display: none;
+}
+
+.audio-fab[aria-pressed="false"] .icon-playing {
+  display: none;
+}
+
+.audio-fab[aria-pressed="true"] {
+  animation: musicPulseRing 2.6s ease-out infinite;
+}
+
+@keyframes musicPulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(168, 138, 114, 0.48), 0 6px 18px rgba(48, 36, 28, 0.24); }
+  70% { box-shadow: 0 0 0 9px rgba(168, 138, 114, 0), 0 6px 18px rgba(48, 36, 28, 0.24); }
+  100% { box-shadow: 0 0 0 0 rgba(168, 138, 114, 0), 0 6px 18px rgba(48, 36, 28, 0.24); }
+}
+
+/* ============================================================================
+   RESPONSIVE ACROSS ANDROID PHONES, IPHONES, TABLETS & DESKTOPS
+   ============================================================================ */
+@media (max-width: 500px) {
+  :root {
+    --shell-max: 100vw;
+  }
+  .desktop-backdrop {
+    display: none;
+  }
+  .invite-shell {
+    box-shadow: none;
+  }
+  .deck-top-bar {
+    top: max(22px, calc(env(safe-area-inset-top, 0px) + 14px));
+    left: max(22px, calc(env(safe-area-inset-left, 0px) + 18px));
+    right: max(22px, calc(env(safe-area-inset-right, 0px) + 18px));
+  }
+  .shared-arch-frame {
+    inset:
+      max(12px, calc(env(safe-area-inset-top, 0px) + 6px))
+      max(10px, calc(env(safe-area-inset-right, 0px) + 6px))
+      max(12px, calc(env(safe-area-inset-bottom, 0px) + 6px))
+      max(10px, calc(env(safe-area-inset-left, 0px) + 6px));
+  }
+  .deck-nav {
+    bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+  }
+  .audio-fab {
+    bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+    right: max(20px, calc(env(safe-area-inset-right, 0px) + 14px));
+  }
+  .cover-open-hint {
+    bottom: max(48px, calc(env(safe-area-inset-bottom, 0px) + 34px));
+  }
+}
+
+@media (max-width: 390px) {
+  .card-page {
+    padding:
+      max(52px, calc(env(safe-area-inset-top, 0px) + 42px))
+      max(24px, calc(env(safe-area-inset-right, 0px) + 20px))
+      max(90px, calc(env(safe-area-inset-bottom, 0px) + 78px))
+      max(24px, calc(env(safe-area-inset-left, 0px) + 20px));
+  }
+  .cameo-seal-btn {
+    width: 82px;
+    height: 110px;
+  }
+  .audio-fab {
+    right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px));
+    width: 36px;
+    height: 36px;
+  }
+  .date-shield {
+    width: min(216px, 66vw);
+  }
+  .small-plaque {
+    width: min(132px, 38vw);
+  }
+  .banner-wrap {
+    width: min(226px, 72vw);
+    height: 54px;
+  }
+  .rsvp-banner-wrap {
+    width: min(192px, 60vw);
+    height: 46px;
+  }
+  .rsvp-card-panel {
+    max-width: 100%;
+    padding: 14px 14px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .couple-name {
+    font-size: clamp(2.1rem, 11.2vw, 2.55rem);
+  }
+  .hero-sub-meta {
+    font-size: 0.78rem;
+    letter-spacing: 0.17em;
+  }
+  .cameo-seal-btn {
+    width: 76px;
+    height: 102px;
+  }
+  .qr-ornate-portal {
+    width: min(192px, 62vw);
+  }
+  .sched-row {
+    grid-template-columns: 1fr 30px 1fr;
+  }
+  .sched-time {
+    padding-right: 6px;
+    font-size: 0.92rem;
+  }
+  .sched-event {
+    padding-left: 6px;
+    font-size: 0.94rem;
+  }
+  .directions-pill {
+    padding: 9px 16px;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (max-height: 700px) {
+  .card-page {
+    padding-top: max(46px, calc(env(safe-area-inset-top, 0px) + 34px));
+    padding-bottom: max(84px, calc(env(safe-area-inset-bottom, 0px) + 70px));
+  }
+  .page-hero {
+    gap: 14px;
+  }
+  .couple-name {
+    font-size: clamp(2.15rem, 10vw, 2.85rem);
+  }
+  .date-shield {
+    width: min(198px, 58vw);
+  }
+  .qr-ornate-portal {
+    width: min(176px, 52vw);
+  }
+  .banner-wrap {
+    margin-bottom: 6px;
+  }
+  .sched-timeline {
+    gap: 20px;
+  }
+  .rsvp-card-panel {
+    padding: 12px 14px 14px;
+  }
+  .rsvp-inline-form {
+    margin-top: 6px;
+    gap: 6px;
+  }
+  .ref-field input,
+  .ref-field textarea {
+    padding: 5px 10px;
+  }
+  .ref-field textarea {
+    min-height: 40px;
+  }
+  .ref-radio-row {
+    padding: 5px 8px;
+  }
+  .deck-nav {
+    bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+    gap: 5px;
+  }
+  .audio-fab {
+    bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .card-page {
+    justify-content: flex-start;
+    padding-top: 40px;
+    padding-bottom: 72px;
+  }
+  .cameo-seal-btn {
+    width: 68px;
+    height: 92px;
+  }
+  .cover-open-hint {
+    bottom: 18px;
+  }
+  .date-shield {
+    width: 156px;
+  }
+  .qr-ornate-portal {
+    width: 148px;
+  }
+}
+
+@media (min-width: 768px) {
+  .invite-shell {
+    height: min(92dvh, 840px);
+    margin: max(4dvh, 20px) auto;
+    border-radius: 26px;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
